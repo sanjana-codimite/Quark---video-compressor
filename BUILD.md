@@ -1420,6 +1420,10 @@ Use the **full shared** build. The smaller "essentials" build has no fast AV1 en
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
+# When PowerShell 7 starts this script in Windows PowerShell, as GitHub does, the
+# module folders of version 7 come along and hide commands such as Get-FileHash.
+$env:PSModulePath = Join-Path $PSHOME "Modules"
+
 $version = "9.1"
 $sha256  = "d010a19b78d5eae62dca8d4c7f195acd56dae8ed6fb85f72821edd9437da2898"
 $name    = "ffmpeg-$version-full_build-shared"

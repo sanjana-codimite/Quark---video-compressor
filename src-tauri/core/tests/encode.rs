@@ -472,11 +472,14 @@ async fn cancelling_leaves_nothing_behind() {
     assert_eq!(std::fs::read_dir(lab.path("jobs")).unwrap().count(), 0);
 
     // Other tests run FFmpeg at the same time, so look for this folder only.
+    // PowerShell 7 on GitHub passes on its own module folders, which hide this command.
     let output = Command::new("powershell")
+        .env_remove("PSModulePath")
         .args(["-NoProfile", "-Command"])
         .arg("Get-CimInstance Win32_Process | Where-Object Name -eq 'ffmpeg.exe' | ForEach-Object CommandLine")
         .output()
         .unwrap();
+    assert!(output.status.success(), "could not list the processes");
     let running = String::from_utf8_lossy(&output.stdout).into_owned();
     let folder = lab.folder.path().file_name().unwrap().to_str().unwrap();
     assert!(!running.contains(folder), "still running: {running}");
