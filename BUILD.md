@@ -147,7 +147,7 @@ Batch queue, automatic quality search (VMAF), graphics card encoding, automatic 
 ```text
 quark/
 ├─ .github/workflows/        test-build.yml, release.yml
-├─ assets/icon.svg           original square icon
+├─ icon.png                  square app icon
 ├─ scripts/fetch-ffmpeg.ps1
 ├─ src/
 │  ├─ main.tsx, App.tsx
@@ -1374,7 +1374,8 @@ tokio = { version = "=1.55.0", features = ["rt-multi-thread"] }
         "type": "downloadBootstrapper"
       },
       "nsis": {
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico"
       }
     }
   }
@@ -1408,9 +1409,9 @@ The installer shows the GPL text that comes with FFmpeg, so no licence file has 
 
 The UI gets no shell or file system permission. All of that stays in Rust.
 
-### `assets/icon.svg`
+### `icon.png`
 
-Draw an original, square icon with `viewBox="0 0 1024 1024"`, using simple shapes and no text. GitHub turns it into the PNG and ICO files. Do not create those yourself.
+The owner's app icon. It has to be exactly square, with a transparent background. GitHub turns it into the PNG and ICO files in `src-tauri/icons/`. Do not create those yourself.
 
 ### `scripts/fetch-ffmpeg.ps1`
 
@@ -1568,7 +1569,7 @@ jobs:
       - name: Download FFmpeg
         run: npm run setup
       - name: Create icons
-        run: npm run tauri icon assets/icon.svg
+        run: npm run tauri icon icon.png
 
       - name: Check formatting (does not stop the build)
         continue-on-error: true
@@ -1640,7 +1641,7 @@ jobs:
           workspaces: src-tauri
       - run: npm install
       - run: npm run setup
-      - run: npm run tauri icon assets/icon.svg
+      - run: npm run tauri icon icon.png
       - run: npm test
       - run: cargo test -p quark-core
         working-directory: src-tauri
@@ -1775,7 +1776,7 @@ You need Node.js 22.12+, Rust, and Visual Studio Build Tools with C++.
 
     npm install
     npm run setup
-    npm run tauri icon assets/icon.svg
+    npm run tauri icon icon.png
     npm run tauri dev
 
 GitHub Actions also builds an installer on every push to `main`.

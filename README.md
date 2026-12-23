@@ -32,7 +32,7 @@ You need Node.js 22.12+, Rust, and Visual Studio Build Tools with C++.
 
     npm install
     npm run setup
-    npm run tauri icon assets/icon.svg
+    npm run tauri icon icon.png
     npm run tauri dev
 
 GitHub Actions also builds an installer on every push to `main`.

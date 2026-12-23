@@ -25,7 +25,7 @@ jobs:
           workspaces: src-tauri
       - run: npm install
       - run: npm run setup
-      - run: npm run tauri icon assets/icon.svg
+      - run: npm run tauri icon icon.png
       - run: npm test
       - run: cargo test -p quark-core
         working-directory: src-tauri

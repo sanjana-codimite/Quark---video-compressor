@@ -25,7 +25,7 @@ jobs:
       - name: Download FFmpeg
         run: npm run setup
       - name: Create icons
-        run: npm run tauri icon assets/icon.svg
+        run: npm run tauri icon icon.png
 
       - name: Check formatting (does not stop the build)
         continue-on-error: true
