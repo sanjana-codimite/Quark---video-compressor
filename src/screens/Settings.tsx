@@ -6,8 +6,7 @@ import { appVersion, chooseFolder } from "../lib/api";
 import { errorMessage } from "../lib/errors";
 import { useSettingsStore } from "../stores/settingsStore";
 
-/** The owner replaces "yourname" before the first release. */
-const SOURCE_LINK = "https://github.com/yourname/quark";
+const SOURCE_LINK = "https://github.com/sanjana-codimite/Quark---video-compressor";
 const FFMPEG_VERSION = "9.1";
 
 export function Settings() {

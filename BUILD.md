@@ -547,7 +547,7 @@ impl StayAwake {
                 .idle(true)
                 .reason("Processing a video")
                 .app_name("Quark")
-                .app_reverse_domain("io.github.yourname.quark")
+                .app_reverse_domain("io.github.sanjana-codimite.quark")
                 .create();
             let _ = wait.recv(); // returns when StayAwake is dropped
         });
@@ -1325,7 +1325,7 @@ tokio = { version = "=1.55.0", features = ["rt-multi-thread"] }
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Quark",
   "version": "1.0.0",
-  "identifier": "io.github.yourname.quark",
+  "identifier": "io.github.sanjana-codimite.quark",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:5173",
@@ -1382,7 +1382,7 @@ tokio = { version = "=1.55.0", features = ["rt-multi-thread"] }
 }
 ```
 
-The owner replaces `yourname` in `identifier`, and in `awake.rs`, before the first release. It should not change after that.
+The same name is used in `identifier` and in `awake.rs`. It should not change after the first release, because Windows keeps the app's settings under it.
 
 The installer shows the GPL text that comes with FFmpeg, so no licence file has to be written by hand.
 

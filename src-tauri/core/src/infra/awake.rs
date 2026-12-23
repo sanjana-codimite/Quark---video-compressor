@@ -16,7 +16,7 @@ impl StayAwake {
                 .idle(true)
                 .reason("Processing a video")
                 .app_name("Quark")
-                .app_reverse_domain("io.github.yourname.quark")
+                .app_reverse_domain("io.github.sanjana-codimite.quark")
                 .create();
             let _ = wait.recv(); // returns when StayAwake is dropped
         });
