@@ -1,0 +1,67 @@
+name: Test build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install packages
+        run: npm install
+      - name: Download FFmpeg
+        run: npm run setup
+      - name: Create icons
+        run: npm run tauri icon assets/icon.svg
+
+      - name: Check formatting (does not stop the build)
+        continue-on-error: true
+        run: npm run check
+      - name: Check Rust formatting (does not stop the build)
+        continue-on-error: true
+        working-directory: src-tauri
+        run: cargo fmt --all --check
+
+      - name: Interface tests
+        id: ui
+        continue-on-error: true
+        run: npm test
+      - name: Core tests
+        id: core
+        continue-on-error: true
+        working-directory: src-tauri
+        run: cargo test -p quark-core
+
+      - name: Build the installer
+        run: npm run tauri build
+
+      - name: Save the installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: Quark-setup
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+      - name: Save the lock files
+        uses: actions/upload-artifact@v7
+        with:
+          name: lock-files
+          path: |
+            package-lock.json
+            src-tauri/Cargo.lock
+
+      - name: Report failed tests
+        if: steps.ui.outcome == 'failure' || steps.core.outcome == 'failure'
+        run: echo "::warning::The installer was built, but some tests failed. Open the test steps to see why."
